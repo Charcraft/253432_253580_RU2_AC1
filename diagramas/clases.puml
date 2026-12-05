@@ -1,0 +1,31 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Producto <<Comparable<Producto>>> {
+  - nombre : String
+  - precio : double
+  + Producto(nombre : String, precio : double)
+  + Producto(nombre : String)
+  + getNombre() : String
+  + getPrecio() : double
+  + setNombre(nombre : String) : void
+  + setPrecio(precio : double) : void
+  + compareTo(otroProducto : Producto) : int
+}
+class Almacen {
+  - listaProductos : LinkedList<Producto>
+  - objetoProducto : Producto
+  + agregarProducto(nombre : String, precio : double) : boolean
+  + ordenarListaProductos() : void
+  + ordenarListaProductosPorNombre() : void
+  + visualizarListaProductos() : void
+  + buscarProducto(precio : double) : Producto
+  + buscarProducto(nombre : String) : Producto
+  ~ busquedaBinaria(a, clave, inicio, fin, criterio) : int
+  + visualizarMenu() : void
+}
+class Main {
+  + main(args : String[]) : void
+}
+Almacen *-- "0..*" Producto : listaProductos
+Main ..> Almacen
+@enduml
